@@ -1,13 +1,11 @@
 import { baseUrl } from "./globals";
 
 function get_request_config() {
-  return {}
+  return {};
 }
 
 export function getModelLoader() {
-
   return async () => {
-
     const url = baseUrl + "/models/?size=10";
     const config = get_request_config();
 
@@ -15,9 +13,9 @@ export function getModelLoader() {
     if (response.status === 401) {
       throw new Error("Invalid token");
     }
-    const models = await response.json()
+    const models = await response.json();
     console.log(models);
 
     return { data: models };
-  }
+  };
 }

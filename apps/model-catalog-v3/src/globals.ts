@@ -1,3 +1,3 @@
-const baseUrl = "https://model-validation-api.apps.ebrains.eu"
+const baseUrl = "https://model-validation-api.apps.ebrains.eu";
 
-export { baseUrl }
+export { baseUrl };

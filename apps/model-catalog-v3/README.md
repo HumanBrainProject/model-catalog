@@ -22,6 +22,12 @@ To check code quality:
 npm run lint
 ```
 
+To run tests:
+
+```
+npm run test
+```
+
 Development takes place on [EBRAINS GitLab](https://gitlab.ebrains.eu/model-validation/model-catalog),
 in the v3 branch.
 

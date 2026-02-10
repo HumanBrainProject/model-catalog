@@ -1,4 +1,4 @@
-import { useRouteError, isRouteErrorResponse } from 'react-router';
+import { useRouteError, isRouteErrorResponse } from "react-router";
 import { EdsFooter } from "@ebrains/react";
 
 import PageHeader from "./PageHeader";
@@ -21,15 +21,12 @@ function ErrorBoundary() {
           </div>
         </div>
         <div className="grid grid-layout grid-cols-1 gap-x-16 mt-32">
-          <p className="f-body-01">
-            {errorMessage}
-          </p>
-
+          <p className="f-body-01">{errorMessage}</p>
         </div>
       </main>
 
       <EdsFooter />
-      </>
+    </>
   );
 }
 

@@ -5,17 +5,17 @@ function get_request_config() {
 }
 
 export function getModelLoader() {
-  return async () => {
+  return () => {
     const url = baseUrl + "/models/?size=10";
     const config = get_request_config();
 
-    const response = await fetch(url, config);
-    if (response.status === 401) {
-      throw new Error("Invalid token");
-    }
-    const models = await response.json();
-    console.log(models);
+    const data = fetch(url, config).then((response) => {
+      if (response.status === 401) {
+        throw new Error("Invalid token");
+      }
+      return response.json();
+    });
 
-    return { data: models };
+    return { data };
   };
 }

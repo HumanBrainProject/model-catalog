@@ -35,10 +35,11 @@ describe("getModelLoader", () => {
     } as Response);
 
     const loader = getModelLoader();
-    const result = await loader();
+    const result = loader();
 
     expect(fetch).toHaveBeenCalledWith("https://model-validation-api.apps.ebrains.eu/models/?size=10", {});
-    expect(result).toEqual({ data: mockModels });
+    expect(result.data).toBeInstanceOf(Promise);
+    await expect(result.data).resolves.toEqual(mockModels);
   });
 
   it("throws an error on 401 response", async () => {
@@ -48,6 +49,7 @@ describe("getModelLoader", () => {
     } as Response);
 
     const loader = getModelLoader();
-    await expect(loader()).rejects.toThrow("Invalid token");
+    const result = loader();
+    await expect(result.data).rejects.toThrow("Invalid token");
   });
 });

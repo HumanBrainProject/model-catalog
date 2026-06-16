@@ -104,8 +104,12 @@ export default function CommentManager(props) {
         });
       })
       .catch((err) => {
-        setErrorMessage("Error loading comments: ", err.message);
-        setLoading(false);
+        if (err.response?.status === 401) {
+          props.auth.login({ redirectUri: window.location.href });
+        } else {
+          setErrorMessage("Error loading comments: " + err.message);
+          setLoading(false);
+        }
       });
   }, []);
 
@@ -119,6 +123,12 @@ export default function CommentManager(props) {
     };
     axios.put(url, {status: "published"}, config).then((res) => {
       setComments(comments.filter((comment) => comment.id !== commentId));
+    }).catch((err) => {
+      if (err.response?.status === 401) {
+        props.auth.login({ redirectUri: window.location.href });
+      } else {
+        setErrorMessage("Error publishing comment: " + err.message);
+      }
     })
   }
 

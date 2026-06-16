@@ -107,7 +107,7 @@ describe("HTTP methods", () => {
 
 describe("getDriveToken", () => {
     it("fetches drive token from API when not cached", async () => {
-        axios.get.mockResolvedValue({ text: "drive-token-abc" });
+        axios.get.mockResolvedValue({ data: "drive-token-abc" });
         const token = await datastore.getDriveToken();
         expect(token).toBe("drive-token-abc");
         expect(axios.get).toHaveBeenCalledWith(

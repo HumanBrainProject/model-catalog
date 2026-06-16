@@ -199,8 +199,7 @@ function DiscussionPanel(props) {
         if (axios.isCancel(err)) {
           console.log("Error: ", err.message);
         } else {
-          // Something went wrong. Save the error in state and re-render.
-          this.setError(err);
+          console.log("Error loading comments:", err);
         }
       });
   };
@@ -233,14 +232,15 @@ function DiscussionPanel(props) {
               setNewComment({});
               getComments(props.id);
               setWaiting(false);
-            });
+            })
+            .catch(() => setWaiting(false));
         } else {
           console.log(res.data);
           setNewComment({});
           getComments(props.id);
           setWaiting(false);
         }
-      });
+      }).catch(() => setWaiting(false));
     } else {
       console.log("Modifying comment");
       datastore

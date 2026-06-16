@@ -251,9 +251,9 @@ class ResultRelatedFiles extends React.Component {
         this.state = {
             driveToken: null
         };
-        datastore.getDriveToken().then((driveToken) => {
-            this.setState({ driveToken: driveToken });
-        });
+        datastore.getDriveToken()
+            .then((driveToken) => { this.setState({ driveToken: driveToken }); })
+            .catch((err) => console.log("Error fetching drive token:", err));
     }
 
     render() {

@@ -255,9 +255,12 @@ export default function ModelTable(props) {
                 setLoading(false);
             })
             .catch(err => {
-
-                setErrorMessage('Error loading models: ', err.message);
-                setLoading(false);
+                if (err.response?.status === 401) {
+                    props.auth.login({ redirectUri: window.location.href });
+                } else {
+                    setErrorMessage('Error loading models: ' + err.message);
+                    setLoading(false);
+                }
             });
     }, [page]);
 

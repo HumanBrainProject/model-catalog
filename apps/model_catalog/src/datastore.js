@@ -30,6 +30,24 @@ class DataStore {
         };
     }
 
+    setAuth(auth) {
+        this.auth = auth;
+        if (auth?.login) {
+            axios.interceptors.response.use(
+                response => response,
+                error => {
+                    if (error.response?.status === 401 && error.config?.url?.startsWith(this.baseUrl)) {
+                        auth.login({
+                            scope: 'team email profile collab.drive',
+                            redirectUri: window.location.href,
+                        });
+                    }
+                    return Promise.reject(error);
+                }
+            );
+        }
+    }
+
     getRequestConfig(source = null) {
         let config = {
             headers: {
@@ -68,7 +86,7 @@ class DataStore {
         } else {
             return this.get(corsProxy + "https://drive.ebrains.eu/api2/account/token/").then(
                 (res) => {
-                    this.driveToken = res.text;
+                    this.driveToken = res.data;
                     return this.driveToken;
                 }
             )

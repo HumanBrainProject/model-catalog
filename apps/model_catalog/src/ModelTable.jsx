@@ -157,11 +157,16 @@ class ModelTable extends React.Component {
 
         let [compareModels, setCompareModels] = this.context.compareModels;
 
-        for (let model of selectedModels) {
+        const resolvedModels = await Promise.all(
+            selectedModels.map((model) =>
+                model.loadedVersions
+                    ? Promise.resolve(model)
+                    : datastore.getModel(model.id)
+            )
+        );
+
+        for (let model of resolvedModels) {
             // Note: only models with instances can be added to compare
-            if (!model.loadedVersions) {
-                model = await datastore.getModel(model.id);
-            }
             if (model.instances.length > 0) {
                 // check if model already added to compare
                 if (!(model.id in compareModels)) {

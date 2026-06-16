@@ -157,11 +157,16 @@ class TestTable extends React.Component {
 
         let [compareTests, setCompareTests] = this.context.compareTests;
 
-        for (let test of selectedTests) {
+        const resolvedTests = await Promise.all(
+            selectedTests.map((test) =>
+                test.loadedVersions
+                    ? Promise.resolve(test)
+                    : datastore.getTest(test.id)
+            )
+        );
+
+        for (let test of resolvedTests) {
             // Note: only tests with instances can be added to compare
-            if (!test.loadedVersions) {
-                test = await datastore.getTest(test.id);
-            }
             if (test.instances.length > 0) {
                 // check if test already added to compare
                 if (!(test.id in compareTests)) {

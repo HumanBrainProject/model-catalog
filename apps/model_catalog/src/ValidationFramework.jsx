@@ -52,6 +52,8 @@ import { withSnackbar } from "notistack";
 import WarningBox from "./WarningBox";
 import AuthWidget from "./AuthWidget";
 
+const PREFETCH_LIMIT = 100;
+
 // if working on the appearance/layout set globals.DevMode=true
 // to avoid loading the models and tests over the network every time;
 // instead we use the local sample_data_models and sample_data_tests files
@@ -755,6 +757,11 @@ class ValidationFramework extends React.Component {
                         loadingModel: false,
                         errorUpdate: null,
                     });
+                    models.slice(0, PREFETCH_LIMIT).forEach((model) => {
+                        if (!model.loadedVersions) {
+                            datastore.getModel(model.id).catch(() => {});
+                        }
+                    });
                 })
                 .catch((err) => {
                     if (axios.isCancel(err)) {
@@ -786,6 +793,11 @@ class ValidationFramework extends React.Component {
                         testData: tests,
                         loadingTest: false,
                         errorUpdate: null,
+                    });
+                    tests.slice(0, PREFETCH_LIMIT).forEach((test) => {
+                        if (!test.loadedVersions) {
+                            datastore.getTest(test.id).catch(() => {});
+                        }
                     });
                 })
                 .catch((err) => {

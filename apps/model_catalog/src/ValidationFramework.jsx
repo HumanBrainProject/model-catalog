@@ -53,7 +53,7 @@ import { withSnackbar } from "notistack";
 import WarningBox from "./WarningBox";
 import AuthWidget from "./AuthWidget";
 
-const PREFETCH_LIMIT = 100;
+const PREFETCH_LIMIT = 20;
 
 // if working on the appearance/layout set globals.DevMode=true
 // to avoid loading the models and tests over the network every time;

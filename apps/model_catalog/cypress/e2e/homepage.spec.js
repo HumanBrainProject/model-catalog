@@ -12,13 +12,13 @@ function configureApp() {
     cy.get("label").contains("Only Models").click();
     // Choose one option from the species menu
     cy.get("#select-species").click();
-    cy.get('[data-value="Homo sapiens"]').click();
-    // click outside the menu to close it
-    cy.get("body").click(200, 0);
-    // check the input contains the correct value
-    cy.get("input[name=species]").should("have.value", "Homo sapiens");
+    cy.get('.MuiAutocomplete-option').contains("Homo sapiens").click();
+    // close the dropdown with Escape (avoids re-render races from clicking outside)
+    cy.get("#select-species").type("{esc}");
+    // check the chip contains the correct value
+    cy.get('.MuiAutocomplete-root').contains('.MuiChip-label', "Homo sapiens").should("exist");
     // click "OK" to apply the filters
-    cy.get("button span").contains("Ok").click();
+    cy.contains("button", "Ok").click();
     // check there is a Chip with the correct species
     cy.get("[title=Species] span.MuiChip-label").contains("Homo sapiens");
     // wait for model data to load

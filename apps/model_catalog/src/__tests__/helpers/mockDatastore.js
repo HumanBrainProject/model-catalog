@@ -48,6 +48,7 @@ export function createMockDatastore(overrides = {}) {
         updateComment: vi.fn().mockResolvedValue({}),
         deleteComment: vi.fn().mockResolvedValue(undefined),
         getDriveToken: vi.fn().mockResolvedValue("mock-drive-token"),
+        setSessionExpiredCallback: vi.fn(),
         ...overrides,
     };
 }

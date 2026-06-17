@@ -31,6 +31,7 @@ import ConfigDisplaySimple from "./ConfigDisplaySimple";
 import LoadingIndicator from "./LoadingIndicator";
 import ResultDetail from "./ResultDetail";
 import ErrorDialog from "./ErrorDialog";
+import SessionExpiredDialog from "./SessionExpiredDialog";
 import {
     DevMode,
     collaboratoryOrigin,
@@ -154,6 +155,7 @@ class ValidationFramework extends React.Component {
             loadingTest: true,
             errorUpdate: null,
             errorGet: null,
+            sessionExpired: false,
             filters: retrieveFilters(context),
             display: retrieveDisplay(),
             modelsTableWide: false,
@@ -404,6 +406,8 @@ class ValidationFramework extends React.Component {
 
         const [, setAuthContext] = this.context.auth;
         setAuthContext(this.props.auth);
+
+        datastore.setSessionExpiredCallback(() => this.setState({ sessionExpired: true }));
 
         const [, setStatus] = this.context.status;
         axios.get(baseUrl).then(response => {
@@ -1261,6 +1265,7 @@ class ValidationFramework extends React.Component {
                 <Container maxWidth="xl">
                     {this.renderValidationFramework()}
                 </Container>
+                <SessionExpiredDialog open={this.state.sessionExpired} />
             </React.Fragment>
         );
     }

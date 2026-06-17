@@ -16,6 +16,7 @@ class DataStore {
     constructor(baseUrl, auth) {
         this.baseUrl = baseUrl;
         this.auth = auth;
+        this.onSessionExpired = null;
         this.driveToken = null;
         this.models = {};
         this.tests = {};
@@ -37,15 +38,17 @@ class DataStore {
                 response => response,
                 error => {
                     if (error.response?.status === 401 && error.config?.url?.startsWith(this.baseUrl)) {
-                        auth.login({
-                            scope: 'team email profile collab.drive',
-                            redirectUri: window.location.href,
-                        });
+                        this.onSessionExpired?.();
+                        return new Promise(() => {});
                     }
                     return Promise.reject(error);
                 }
             );
         }
+    }
+
+    setSessionExpiredCallback(fn) {
+        this.onSessionExpired = fn;
     }
 
     getRequestConfig(source = null) {

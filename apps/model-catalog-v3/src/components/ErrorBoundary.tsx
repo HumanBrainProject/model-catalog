@@ -1,33 +1,11 @@
-import { useRouteError, isRouteErrorResponse } from "react-router";
-import { EdsFooter } from "@ebrains/react";
+import { useRouteError } from "react-router-dom";
 
-import PageHeader from "./PageHeader";
-
-function ErrorBoundary() {
-  const error = useRouteError();
-  let errorMessage = "unknown error";
-  if (isRouteErrorResponse(error)) {
-    errorMessage = error.statusText;
-  }
-
+export default function ErrorBoundary() {
+  const error: any = useRouteError();
   return (
-    <>
-      <PageHeader />
-
-      <main className="container mt-32">
-        <div className="grid grid-layout grid-cols-4 gap-x-16 mt-32">
-          <div className="f-heading-02 grid-col-span-4">
-            <h1>Error</h1>
-          </div>
-        </div>
-        <div className="grid grid-layout grid-cols-1 gap-x-16 mt-32">
-          <p className="f-body-01">{errorMessage}</p>
-        </div>
-      </main>
-
-      <EdsFooter />
-    </>
+    <div className="ebrains-container" style={{ color: "red" }}>
+      <h1>Application Error</h1>
+      <p>{error?.statusText || error?.message || "An unexpected error occurred."}</p>
+    </div>
   );
 }
-
-export default ErrorBoundary;

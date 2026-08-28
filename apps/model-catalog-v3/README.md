@@ -1,34 +1,32 @@
-# EBRAINS Model Catalog app
+# React + TypeScript + Vite
 
-This project is a reimplementation of the Model Catalog app using React Router.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Developers' Guide
+Currently, two official plugins are available:
 
-Ensure you have the latest LTS version of Node. For example, install [nvm](https://github.com/nvm-sh/nvm) then run:
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
 ```
-nvm use --lts
-```
 
-To run the development server:
-
-```
-npm run dev
-```
-
-To check code quality:
-
-```
-npm run lint
-```
-
-To run tests:
-
-```
-npm run test
-```
-
-Development takes place on [EBRAINS GitLab](https://gitlab.ebrains.eu/model-validation/model-catalog),
-in the v3 branch.
-
-When fixing a bug or adding a feature, always work in a branch; when the changes are ready for review, open a merge request.
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

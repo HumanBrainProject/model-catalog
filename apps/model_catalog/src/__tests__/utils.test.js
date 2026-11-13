@@ -67,6 +67,10 @@ describe("formatTimeStampAsDate", () => {
         expect(result).toContain("Mon Jan 15 2024");
     });
 
+    it("formats a bare date as that day, whatever the local time zone", () => {
+        expect(formatTimeStampAsDate("2024-01-15")).toBe("Mon Jan 15 2024");
+    });
+
     it("returns empty string for null", () => {
         expect(formatTimeStampAsDate(null)).toBe("");
     });
@@ -80,6 +84,12 @@ describe("formatTimeStampToCompact", () => {
     it("formats a valid ISO timestamp to compact format", () => {
         const result = formatTimeStampToCompact("2024-01-15T10:30:45.123Z");
         expect(result).toMatch(/^\d{2}-\d{2}-\d{4} \(\d{2}:\d{2}\)$/);
+    });
+
+    it("shows minutes, not the month, after the hour", () => {
+        const ts = "2024-01-15T10:47:45.123Z";
+        const minutes = String(new Date(ts).getMinutes()).padStart(2, "0");
+        expect(formatTimeStampToCompact(ts)).toMatch(new RegExp(`:${minutes}\\)$`));
     });
 
     it("returns empty string for null", () => {
@@ -120,7 +130,10 @@ describe("formatValue", () => {
         const ts = "2024-01-15T10:30:45.123Z";
         expect(formatValue("timestamp", ts)).toContain("2024");
         expect(formatValue("creation_date", ts)).toContain("2024");
-        expect(formatValue("date_created", ts)).toContain("2024");
+    });
+
+    it("formats date_created as a date, without a time", () => {
+        expect(formatValue("date_created", "2024-01-15")).toBe("Mon Jan 15 2024");
     });
 
     it("formats app to collab_id", () => {

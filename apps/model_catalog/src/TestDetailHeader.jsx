@@ -16,7 +16,7 @@ import Theme from "./theme";
 import WarningBox from "./WarningBox";
 import {
     copyToClipboard,
-    formatTimeStampToLongString,
+    formatTimeStampAsDate,
     showNotification,
 } from "./utils";
 
@@ -329,7 +329,7 @@ class TestDetailHeader extends React.Component {
                     >
                         Created:{" "}
                         <b>
-                            {formatTimeStampToLongString(
+                            {formatTimeStampAsDate(
                                 this.props.dateCreated
                             )}
                         </b>

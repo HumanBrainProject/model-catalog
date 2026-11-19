@@ -42,7 +42,7 @@ build_apps_staging_image:
         changes:
           - apps/**/*
   script:
-    - docker build -f apps/deployment/Dockerfile.staging -t docker-registry.ebrains.eu/model-catalog/model-catalog-v2:staging ./apps
+    - docker build --pull -f apps/deployment/Dockerfile.staging -t docker-registry.ebrains.eu/model-catalog/model-catalog-v2:staging ./apps
     - docker login -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_SECRET docker-registry.ebrains.eu
     - docker push docker-registry.ebrains.eu/model-catalog/model-catalog-v2:staging
   tags:
@@ -55,7 +55,7 @@ build_apps_prod_image:
         changes:
           - apps/**/*
   script:
-    - docker build -f apps/deployment/Dockerfile.prod -t docker-registry.ebrains.eu/model-catalog/model-catalog-v2:prod ./apps
+    - docker build --pull -f apps/deployment/Dockerfile.prod -t docker-registry.ebrains.eu/model-catalog/model-catalog-v2:prod ./apps
     - docker login -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_SECRET docker-registry.ebrains.eu
     - docker push docker-registry.ebrains.eu/model-catalog/model-catalog-v2:prod
   tags:

@@ -1,0 +1,38 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "EBRAINS Model Catalog",
+  "description": "Code for the EBRAINS Model Catalog, a web app for browsing, searching and curating computational neuroscience models and validation tests, and for viewing and comparing the results of validating models against experimental data. It is a client of the EBRAINS Model Validation API, and is served together with a curation dashboard.",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-0148-8023",
+      "givenName": "Shailesh",
+      "familyName": "Appukuttan",
+      "affiliation": { "@type": "Organization", "@id": "https://ror.org/02feahw73", "name": "CNRS" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-4793-7541",
+      "givenName": "Andrew P.",
+      "familyName": "Davison",
+      "affiliation": { "@type": "Organization", "@id": "https://ror.org/02feahw73", "name": "CNRS" }
+    }
+  ],
+  "license": ["https://spdx.org/licenses/Apache-2.0"],
+  "version": "2.4.1",
+  "dateModified": "2026-11-19",
+  "codeRepository": "https://gitlab.ebrains.eu/model-validation/model-catalog",
+  "downloadUrl": "https://gitlab.ebrains.eu/model-validation/model-catalog/-/archive/v2.4.1/model-catalog-v2.4.1.tar.gz",
+  "relatedLink": ["https://model-catalog.apps.ebrains.eu/docs/"],
+  "softwareHelp": ["https://ebrains.eu/support"],
+  "releaseNotes": "- Packaging fix: the nginx PID file is moved to /tmp",
+  "programmingLanguage": ["JavaScript"],
+  "softwareRequirements": ["React 16", "Material-UI 4", "keycloak-js 26", "Plotly.js 2"],
+  "developmentStatus": "active",
+  "continuousIntegration": "https://gitlab.ebrains.eu/model-validation/model-catalog/-/pipelines",
+  "issueTracker": "https://gitlab.ebrains.eu/model-validation/model-catalog/-/issues",
+  "funder": { "@type": "Organization", "name": "European Commission" },
+  "funding": "EBRAINS 2.0: A Research Infrastructure to Advance Neuroscience and Brain Health",
+  "keywords": ["model validation", "computational neuroscience", "model catalog", "web app"]
+}

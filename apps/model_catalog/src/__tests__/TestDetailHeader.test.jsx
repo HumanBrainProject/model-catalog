@@ -135,4 +135,30 @@ describe("TestDetailHeader", () => {
             screen.queryByRole("button", { name: /duplicate test/i })
         ).not.toBeInTheDocument();
     });
+
+    it("shows the request-publication button for a private test", () => {
+        renderWithProviders(
+            <TestDetailHeader
+                {...defaultProps}
+                testData={{ ...mockTest, private: true }}
+            />
+        );
+        expect(
+            screen.getByRole("button", { name: /request publication of test/i })
+        ).toBeInTheDocument();
+    });
+
+    it("hides the request-publication button for public tests and in read-only mode", () => {
+        renderWithProviders(<TestDetailHeader {...defaultProps} />);
+        renderWithContext(
+            <TestDetailHeader
+                {...defaultProps}
+                testData={{ ...mockTest, private: true }}
+            />,
+            { status: ["read-only", vi.fn()] }
+        );
+        expect(
+            screen.queryByRole("button", { name: /request publication/i })
+        ).not.toBeInTheDocument();
+    });
 });

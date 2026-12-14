@@ -14,6 +14,7 @@ import ContextMain from "./ContextMain";
 import ErrorDialog from "./ErrorDialog";
 import ModelEditForm from "./ModelEditForm";
 import ModelAddForm from "./ModelAddForm";
+import RequestPublication from "./RequestPublication";
 import WarningBox from "./WarningBox";
 import Theme from "./theme";
 import {
@@ -279,6 +280,15 @@ class ModelDetailHeader extends React.Component {
                         <DuplicateButton
                             canDuplicate={status.includes("read-only") ? false : true}
                             handleDuplicateClick={this.handleDuplicateClick}
+                        />
+                        <RequestPublication
+                            kind="model"
+                            data={this.props.modelData}
+                            show={
+                                this.props.canEdit &&
+                                this.props.private &&
+                                !status.includes("read-only")
+                            }
                         />
                         <CompareIcon
                             compareFlag={this.props.compareFlag}

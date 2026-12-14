@@ -44,6 +44,8 @@ export const queryValid = [
     "result_id",
 ];
 export const ADMIN_PROJECT_ID = "model-validation";
+// Requests to make a private model or test public go to EBRAINS Support (Zammad)
+export const PUBLICATION_REQUEST_ADDRESS = "support@ebrains.eu";
 
 // Since Collaboratory v2 storage and CSCS storage gives CORS related issues
 export const corsProxy = import.meta.env.DEV

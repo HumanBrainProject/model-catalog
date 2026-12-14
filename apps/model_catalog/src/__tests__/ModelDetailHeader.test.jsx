@@ -142,4 +142,25 @@ describe("ModelDetailHeader", () => {
         );
         expect(screen.queryByText(/Alias:/)).not.toBeInTheDocument();
     });
+
+    it("shows the request-publication button for a private model the user can edit", () => {
+        renderWithProviders(
+            <ModelDetailHeader {...defaultProps} canEdit={true} private={true} />
+        );
+        expect(
+            screen.getByRole("button", { name: /request publication of model/i })
+        ).toBeInTheDocument();
+    });
+
+    it("hides the request-publication button for public models and for non-editors", () => {
+        renderWithProviders(
+            <ModelDetailHeader {...defaultProps} canEdit={true} private={false} />
+        );
+        renderWithProviders(
+            <ModelDetailHeader {...defaultProps} canEdit={false} private={true} />
+        );
+        expect(
+            screen.queryByRole("button", { name: /request publication/i })
+        ).not.toBeInTheDocument();
+    });
 });

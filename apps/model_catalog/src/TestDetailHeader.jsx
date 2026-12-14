@@ -11,12 +11,13 @@ import React from "react";
 import ContextMain from "./ContextMain";
 import ErrorDialog from "./ErrorDialog";
 import TestEditForm from "./TestEditForm";
+import RequestPublication from "./RequestPublication";
 import TestAddForm from "./TestAddForm";
 import Theme from "./theme";
 import WarningBox from "./WarningBox";
 import {
     copyToClipboard,
-    formatTimeStampToLongString,
+    formatTimeStampAsDate,
     showNotification,
 } from "./utils";
 
@@ -264,6 +265,14 @@ class TestDetailHeader extends React.Component {
                             canDuplicate={status.includes("read-only") ? false : true}
                             handleDuplicateClick={this.handleDuplicateClick}
                         />
+                        <RequestPublication
+                            kind="test"
+                            data={this.props.testData}
+                            show={
+                                this.props.testData.private &&
+                                !status.includes("read-only")
+                            }
+                        />
                         <CompareIcon
                             compareFlag={this.props.compareFlag}
                             addTestCompare={this.props.addTestCompare}
@@ -329,7 +338,7 @@ class TestDetailHeader extends React.Component {
                     >
                         Created:{" "}
                         <b>
-                            {formatTimeStampToLongString(
+                            {formatTimeStampAsDate(
                                 this.props.dateCreated
                             )}
                         </b>

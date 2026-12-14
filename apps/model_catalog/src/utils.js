@@ -44,8 +44,9 @@ export function formatTimeStampToLongString(ISOtimestamp) {
 
 export function formatTimeStampAsDate(ISOtimestamp) {
     if (ISOtimestamp) {
-        const d = new Date(ISOtimestamp);
-        return d.toDateString();
+        // format in UTC: a bare date such as "2024-01-15" is parsed as UTC midnight,
+        // so formatting in local time would show the previous day west of UTC
+        return moment.utc(ISOtimestamp).format("ddd MMM DD YYYY");
     } else {
         return "";
     }
@@ -53,7 +54,7 @@ export function formatTimeStampAsDate(ISOtimestamp) {
 
 export function formatTimeStampToCompact(ISOtimestamp) {
     if (ISOtimestamp) {
-        return moment(ISOtimestamp).format("DD-MM-YYYY (HH:MM)");
+        return moment(ISOtimestamp).format("DD-MM-YYYY (HH:mm)");
     } else {
         return "";
     }
@@ -67,8 +68,11 @@ export function formatValue(label, value) {
     if (["owner", "author"].indexOf(label) > -1) {
         value = formatAuthors(value);
     }
-    if (["timestamp", "creation_date", "date_created"].indexOf(label) > -1) {
+    if (["timestamp", "creation_date"].indexOf(label) > -1) {
         value = formatTimeStampToLongString(value);
+    }
+    if (label === "date_created") {
+        value = formatTimeStampAsDate(value);
     }
     if (label === "app") {
         value = value.collab_id;

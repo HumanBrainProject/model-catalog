@@ -1,6 +1,9 @@
 EBRAINS Model Catalog
 =====================
 
+> **This repository is no longer maintained here.** Development has moved to EBRAINS GitLab:
+> https://gitlab.ebrains.eu/model-validation/model-catalog. Please open issues and merge requests there.
+
 This repository contains code related to the EBRAINS Model Catalog app,
 part of the EBRAINS Validation Framework.
 
